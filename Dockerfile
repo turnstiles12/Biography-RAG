@@ -5,8 +5,9 @@
 
 FROM node:24-bookworm-slim AS deps
 WORKDIR /app
-ENV NEXT_TELEMETRY_DISABLED=1
-COPY package.json package-lock.json ./
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    ONNXRUNTIME_NODE_INSTALL_CUDA=skip
+COPY package.json package-lock.json .npmrc ./
 RUN npm ci --no-audit --no-fund
 
 FROM deps AS builder

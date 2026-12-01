@@ -9,6 +9,8 @@
     {
       "class_name": "BioApp",
       "image": "./Dockerfile",
+      // Docker build args (NEXT_PUBLIC_APP_URL is read at build time for HSTS and page metadata).
+      "image_vars": { "NEXT_PUBLIC_APP_URL": "https://biography.shulchangavoah.com" },
       // 1/2 vCPU, 4 GiB RAM: room for the ONNX embedding model and PDF parsing.
       "instance_type": "standard-1",
       "max_instances": 1
@@ -19,9 +21,12 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BioApp"] }],
 
+  // Custom domain: Cloudflare creates the DNS record and TLS certificate (shulchangavoah.com must be a zone on this account).
+  "routes": [{ "pattern": "biography.shulchangavoah.com", "custom_domain": true }],
+
   // Runtime environment for the container (secrets DATABASE_URL / ANTHROPIC_API_KEY are set with `wrangler secret put`).
   "vars": {
-    "NEXT_PUBLIC_APP_URL": "",
+    "NEXT_PUBLIC_APP_URL": "https://biography.shulchangavoah.com",
     "PG_SSL": "true",
     "PG_POOL_MAX": "5",
     "AUTO_MIGRATE": "true",

@@ -8,3 +8,8 @@ node_modules
 logs
 Dockerfile
 docker-compose.yml
+worker
+wrangler.jsonc
+.wrangler
+.dev.vars*
+.env.production

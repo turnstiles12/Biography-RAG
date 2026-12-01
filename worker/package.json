@@ -1,0 +1,9 @@
+{
+  "name": "biography-rag-worker",
+  "private": true,
+  "description": "Cloudflare Worker + Container front for the Next.js app (deploy from the repo root with `npm run cf:deploy`).",
+  "devDependencies": {
+    "@cloudflare/containers": "0.3.7",
+    "wrangler": "4.167.0"
+  }
+}

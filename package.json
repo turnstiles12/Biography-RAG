@@ -13,7 +13,9 @@
     "seed:skip-run": "tsx scripts/fetch_and_seed_franklin.ts --skip-run",
     "canary": "tsx scripts/canary.ts",
     "audit-log": "tsx scripts/review_log.ts",
-    "prefetch-model": "tsx scripts/prefetch_model.ts"
+    "prefetch-model": "tsx scripts/prefetch_model.ts",
+    "cf": "node worker/node_modules/wrangler/bin/wrangler.js",
+    "cf:deploy": "node worker/node_modules/wrangler/bin/wrangler.js deploy"
   },
   "engines": {
     "node": ">=20.11"

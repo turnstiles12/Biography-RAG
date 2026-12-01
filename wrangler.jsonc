@@ -1,0 +1,40 @@
+{
+  "$schema": "worker/node_modules/wrangler/config-schema.json",
+  "name": "biography-rag",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+
+  "containers": [
+    {
+      "class_name": "BioApp",
+      "image": "./Dockerfile",
+      // 1/2 vCPU, 4 GiB RAM: room for the ONNX embedding model and PDF parsing.
+      "instance_type": "standard-1",
+      "max_instances": 1
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "class_name": "BioApp", "name": "BIO_APP" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BioApp"] }],
+
+  // Runtime environment for the container (secrets DATABASE_URL / ANTHROPIC_API_KEY are set with `wrangler secret put`).
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "",
+    "PG_SSL": "true",
+    "PG_POOL_MAX": "5",
+    "AUTO_MIGRATE": "true",
+    "TRUST_PROXY": "true",
+    "TRUSTED_PROXY_HOPS": "1",
+    "ALLOW_BYOK": "true",
+    "LLM_MODEL": "claude-opus-5-5",
+    "JUDGE_MODEL": "claude-opus-5-5",
+    "EMBEDDING_PROVIDER": "local",
+    "EMBEDDING_MODEL": "Xenova/bge-small-en-v1.5",
+    "EMBEDDING_POOLING": "cls",
+    "DEMO_WORKSPACE_ID": "demo-benjamin-franklin",
+    "WORKSPACE_TTL_DAYS": "30",
+    "GLOBAL_SERVER_KEY_RUNS_PER_DAY": "50"
+  }
+}

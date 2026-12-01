@@ -8,3 +8,6 @@ out
 logs/
 *.tsbuildinfo
 next-env.d.ts
+.wrangler
+.dev.vars*
+.env.production

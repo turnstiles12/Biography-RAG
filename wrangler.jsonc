@@ -22,7 +22,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BioApp"] }],
 
   // Custom domain: Cloudflare creates the DNS record and TLS certificate (shulchangavoah.com must be a zone on this account).
-  "routes": [{ "pattern": "biography.shulchangavoah.com", "custom_domain": true }],
+  //"routes": [{ "pattern": "biography.shulchangavoah.com", "custom_domain": true }],
 
   // Runtime environment for the container (secrets DATABASE_URL / ANTHROPIC_API_KEY are set with `wrangler secret put`).
   "vars": {

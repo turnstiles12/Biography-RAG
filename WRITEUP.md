@@ -1,4 +1,4 @@
-# Grounded Biographer: write-up
+# Biography-RAG: write-up
 
 **Live site:** not live yet. It is deployed to Cloudflare (Worker + Container), but the container step is
 blocked until the Workers Paid plan activates on the account (see [logs.md](logs.md)). The domain will be
